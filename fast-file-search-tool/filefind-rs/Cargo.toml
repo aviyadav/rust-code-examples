@@ -1,0 +1,16 @@
+[package]
+name = "filefind-rs"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+clap   = { version = "4", features = ["derive"] }
+rand   = "0.8"                       # pinned: 0.8 API (gen_range / from_entropy)
+serde  = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+walkdir = "2"
+
+[profile.release]
+lto = true
