@@ -1,0 +1,40 @@
+[package]
+name = "ccb3sum"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+description = "A from-scratch BLAKE3 implementation and b3sum-compatible CLI"
+license = "MIT OR Apache-2.0"
+
+[lib]
+name = "ccb3"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ccb3sum"
+path = "src/bin/ccb3sum/main.rs"
+
+[[bin]]
+name = "make_input"
+path = "src/bin/make_input.rs"
+
+[features]
+default = ["parallel", "simd", "mmap"]
+parallel = ["dep:rayon"]
+simd = []
+mmap = ["dep:memmap2"]
+
+[dependencies]
+rayon = { version = "1.10", optional = true }
+memmap2 = { version = "0.9", optional = true }
+
+[dev-dependencies]
+# Official implementation, used ONLY as a test oracle (pure Rust: no C toolchain needed).
+blake3 = { version = "1.5", default-features = false, features = ["std", "pure"] }
+serde_json = "1"
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

@@ -1,0 +1,3 @@
+/target
+*.bin
+tests/test_vectors.json
