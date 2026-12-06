@@ -1,0 +1,36 @@
+{
+  "listen": "127.0.0.1:8080",
+  "data_dir": "./data-wal-demo",
+  "pipeline": {
+    "queue_size": 8192,
+    "max_batch_points": 8192,
+    "flush_interval_ms": 600000,
+    "submit_timeout_ms": 50
+  },
+  "wal": {
+    "enabled": true,
+    "sync_mode": "always",
+    "sync_interval_ms": 50,
+    "segment_bytes": 67108864,
+    "max_bytes": 8589934592
+  },
+  "storage": {
+    "compress": true,
+    "max_points_per_block": 65536,
+    "retention_hours": 24,
+    "fsync": false
+  },
+  "query": {
+    "max_points": 100000,
+    "max_range_hours": 168,
+    "default_minutes": 60
+  },
+  "log": {
+    "level": "info"
+  },
+  "http": {
+    "threads": 4,
+    "read_timeout_ms": 30000,
+    "write_timeout_ms": 30000
+  }
+}

@@ -1,0 +1,15 @@
+/target
+/data
+/data-*
+/.run
+/.smoke
+
+# Local benchmark/test scratch space
+*.tlm
+*.tmp
+*.exe
+*.pdb
+
+.DS_Store
+.idea/
+.vscode/

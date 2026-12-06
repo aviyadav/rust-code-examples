@@ -1,0 +1,52 @@
+{
+  "listen": "127.0.0.1:8080",
+  "data_dir": "./data-backpressure",
+  "auth": {
+    "api_keys": {}
+  },
+  "limits": {
+    "max_body_bytes": 1048576,
+    "max_points_per_request": 2000,
+    "max_attr_keys": 16,
+    "max_attr_key_len": 64,
+    "max_attr_value_len": 256,
+    "max_name_len": 128,
+    "max_message_len": 2048
+  },
+  "rate_limit": {
+    "events_per_second": 400.0,
+    "burst": 800
+  },
+  "pipeline": {
+    "queue_size": 256,
+    "max_batch_points": 512,
+    "flush_interval_ms": 100,
+    "submit_timeout_ms": 10
+  },
+  "wal": {
+    "enabled": true,
+    "sync_mode": "interval",
+    "sync_interval_ms": 20,
+    "segment_bytes": 16777216,
+    "max_bytes": 1073741824
+  },
+  "storage": {
+    "compress": true,
+    "max_points_per_block": 4096,
+    "retention_hours": 24,
+    "fsync": false
+  },
+  "query": {
+    "max_points": 10000,
+    "max_range_hours": 24,
+    "default_minutes": 5
+  },
+  "log": {
+    "level": "info"
+  },
+  "http": {
+    "threads": 4,
+    "read_timeout_ms": 10000,
+    "write_timeout_ms": 10000
+  }
+}

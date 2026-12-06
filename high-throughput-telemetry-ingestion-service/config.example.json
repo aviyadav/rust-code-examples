@@ -1,0 +1,52 @@
+{
+  "listen": "127.0.0.1:8080",
+  "data_dir": "./data",
+  "auth": {
+    "api_keys": {}
+  },
+  "limits": {
+    "max_body_bytes": 8388608,
+    "max_points_per_request": 50000,
+    "max_attr_keys": 32,
+    "max_attr_key_len": 128,
+    "max_attr_value_len": 1024,
+    "max_name_len": 256,
+    "max_message_len": 8192
+  },
+  "rate_limit": {
+    "events_per_second": 0.0,
+    "burst": 0
+  },
+  "pipeline": {
+    "queue_size": 32768,
+    "max_batch_points": 8192,
+    "flush_interval_ms": 200,
+    "submit_timeout_ms": 50
+  },
+  "wal": {
+    "enabled": true,
+    "sync_mode": "interval",
+    "sync_interval_ms": 50,
+    "segment_bytes": 67108864,
+    "max_bytes": 8589934592
+  },
+  "storage": {
+    "compress": true,
+    "max_points_per_block": 65536,
+    "retention_hours": 72,
+    "fsync": false
+  },
+  "query": {
+    "max_points": 100000,
+    "max_range_hours": 168,
+    "default_minutes": 15
+  },
+  "log": {
+    "level": "info"
+  },
+  "http": {
+    "threads": 0,
+    "read_timeout_ms": 30000,
+    "write_timeout_ms": 30000
+  }
+}
