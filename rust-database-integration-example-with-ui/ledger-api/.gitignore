@@ -1,0 +1,16 @@
+# Build artifacts
+/target
+**/*.rs.bk
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Local tooling / editor
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# NOTE: .sqlx/ is intentionally NOT ignored — commit it for offline CI builds.
