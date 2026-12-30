@@ -1,0 +1,8 @@
+[package]
+name = "tracing-tui-viewer"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ratatui = "0.30.2"
+tracing = "0.1.45"
